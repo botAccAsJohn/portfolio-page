@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050508;
+  --foreground: #e2e8f0;
+  --cyber-dark: #050508;
+  --cyber-black: #020204;
+  --cyber-gray: #0c0c14;
+  --cyber-gray-light: #161622;
+  --cyber-cyan: #00f0ff;
+  --cyber-purple: #bd00ff;
+  --cyber-green: #39ff14;
+  --cyber-blue: #0070f3;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cyber-dark: var(--cyber-dark);
+  --color-cyber-black: var(--cyber-black);
+  --color-cyber-gray: var(--cyber-gray);
+  --color-cyber-gray-light: var(--cyber-gray-light);
+  --color-cyber-cyan: var(--cyber-cyan);
+  --color-cyber-purple: var(--cyber-purple);
+  --color-cyber-green: var(--cyber-green);
+  --color-cyber-blue: var(--cyber-blue);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base resets & styles */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cyber-dark);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--cyber-dark);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cyber-dark);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 8px var(--cyber-cyan);
+}
+
+/* Cyber Grid Background */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-position: center;
+}
+
+.cyber-grid-dots {
+  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(189, 0, 255, 0.1) 1px, transparent 1px);
+  background-position: center;
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* CRT Screen Glitch / Flicker Simulation */
+@keyframes crt-flicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 1; }
+  100% { opacity: 0.99; }
+}
+.crt-flicker {
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* Neon Glows */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.2);
+}
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(189, 0, 255, 0.5), 0 0 20px rgba(189, 0, 255, 0.2);
+}
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+.border-glow-cyan {
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.4);
+}
+.border-glow-purple {
+  box-shadow: 0 0 10px rgba(189, 0, 255, 0.2), inset 0 0 10px rgba(189, 0, 255, 0.1);
+  border-color: rgba(189, 0, 255, 0.4);
+}
+
+/* Glowing terminal panel */
+.cyber-panel {
+  background: rgba(2, 2, 4, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+.cyber-panel::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* Cyber Terminal Corner Decors */
+.corner-decor {
+  position: relative;
+}
+.corner-decor::before, .corner-decor::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--cyber-cyan);
+  border-style: solid;
+  pointer-events: none;
+}
+.corner-decor-top-left::before {
+  top: -1px; left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.corner-decor-bottom-right::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Custom typewriter cursor animation */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.terminal-cursor::after {
+  content: '▋';
+  display: inline-block;
+  color: var(--cyber-cyan);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* Background video shader overlay */
+.video-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 8, 0.85) 0%,
+    rgba(5, 5, 8, 0.5) 50%,
+    rgba(5, 5, 8, 0.9) 100%
+  );
+}
